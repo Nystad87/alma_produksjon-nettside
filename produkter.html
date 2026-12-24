@@ -7,14 +7,31 @@
 
   <title>Produkter | Alma Produksjon og Utleie</title>
 
+  <meta
+    name="description"
+    content="Egne produkter fra Alma Produksjon og Utleie i Rana. Velg farge, bestill og betal med Vipps. Henting, levering i Rana eller sending med post."
+  >
+
+  <link rel="stylesheet" href="site.css">
+
   <style>
 
     :root {
+      --alma-dark: #06385f;
       --alma-deep: #072d4b;
       --alma-blue: #075493;
       --alma-bright: #0869ae;
       --alma-light: #eaf4fb;
+      --alma-soft: #f5f9fc;
+
       --white: #ffffff;
+      --text: #17242e;
+      --muted: #627381;
+      --border: #d6e2eb;
+
+      --vipps: #ff5b24;
+
+      --shadow: 0 10px 30px rgba(7, 45, 75, 0.10);
     }
 
     * {
@@ -23,118 +40,774 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--alma-soft);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: auto;
+    }
+
+
+    /* HERO */
+
+    .hero {
       background:
-        radial-gradient(
-          circle at 85% 20%,
-          rgba(255,255,255,0.12),
-          transparent 30%
-        ),
-        linear-gradient(
-          135deg,
-          var(--alma-deep) 0%,
-          var(--alma-blue) 55%,
-          var(--alma-bright) 100%
-        );
-
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.12), transparent 30%),
+        linear-gradient(135deg, var(--alma-deep) 0%, var(--alma-blue) 55%, var(--alma-bright) 100%);
       color: var(--white);
-
-      min-height: 100vh;
+      padding: 70px 0 75px;
     }
 
-    header {
-      background: var(--white);
-      padding: 20px 4%;
-      box-shadow: 0 2px 12px rgba(7,45,75,0.08);
-    }
-
-    .logo img {
-      width: 300px;
-      max-width: 80%;
-      display: block;
-    }
-
-    main {
-      min-height: calc(100vh - 100px);
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 60px 25px;
-    }
-
-    .content {
-      max-width: 750px;
-      text-align: center;
-    }
-
-    .label {
-      display: block;
-
+    .eyebrow {
+      display: inline-block;
       color: #d7ecfb;
-
       text-transform: uppercase;
       letter-spacing: 2px;
-
       font-size: 13px;
       font-weight: 700;
+      margin-bottom: 14px;
+    }
 
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -1px;
       margin-bottom: 18px;
     }
 
-    h1 {
-      font-size: clamp(42px, 7vw, 68px);
-      line-height: 1.05;
-
-      margin-bottom: 24px;
-    }
-
-    p {
-      color: #e8f2f8;
-
+    .hero p {
+      max-width: 680px;
       font-size: 19px;
-      line-height: 1.7;
-
-      margin-bottom: 35px;
+      color: #e8f2f8;
     }
 
-    .button {
-      display: inline-block;
 
+    /* SLIK BESTILLER DU */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: -32px;
+    }
+
+    .step {
       background: var(--white);
-      color: var(--alma-blue);
-
-      text-decoration: none;
-
-      padding: 14px 24px;
-
-      border-radius: 5px;
-
-      font-size: 15px;
-      font-weight: 700;
-
-      transition: 0.2s;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
     }
 
-    .button:hover {
+    .step .num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       background: var(--alma-light);
+      color: var(--alma-blue);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step strong {
+      display: block;
+      color: var(--alma-deep);
+      margin-bottom: 2px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+
+    /* PRODUKTER */
+
+    .products {
+      padding: 60px 0 80px;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      color: var(--alma-deep);
+      font-size: clamp(26px, 4vw, 34px);
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .product {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(7,45,75,0.04);
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .product:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .product-image {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(160deg, #f1f6fa, #dfeaf2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .product-image svg {
+      width: 46%;
+      height: auto;
+      transition: fill .2s;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--alma-deep);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+    }
+
+    .product-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product h3 {
+      color: var(--alma-deep);
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .color-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .color-label strong {
       color: var(--alma-deep);
     }
 
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 1px var(--border);
+      cursor: pointer;
+      transition: box-shadow .15s;
+    }
+
+    .swatch[aria-checked="true"] {
+      box-shadow: 0 0 0 2px var(--alma-blue);
+    }
+
+    .swatch:focus-visible {
+      outline: 2px solid var(--alma-bright);
+      outline-offset: 3px;
+    }
+
+    .product-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--alma-deep);
+    }
+
+    .price small {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+
+    /* KNAPPER */
+
+    .button {
+      display: inline-block;
+      border: none;
+      background: var(--alma-bright);
+      color: var(--white);
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .button:hover {
+      background: var(--alma-deep);
+    }
+
+    .button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+
+    /* PAKKETILBUD */
+
+    .offer {
+      background: var(--white);
+      border: 1px solid #b9d4e6;
+      border-left: 4px solid var(--alma-blue);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      align-items: baseline;
+    }
+
+    .offer strong {
+      color: var(--alma-deep);
+      font-size: 17px;
+    }
+
+    .offer span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+
+    /* HANDLEKURV */
+
+    .cart-button {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--alma-deep);
+      color: var(--white);
+      border: none;
+      border-radius: 40px;
+      padding: 14px 22px;
+      font: inherit;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(7,45,75,0.35);
+      cursor: pointer;
+    }
+
+    .cart-button[hidden] {
+      display: none;
+    }
+
+    .cart-button:hover {
+      background: var(--alma-blue);
+    }
+
+    .cart-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 90px;
+      z-index: 60;
+      transform: translate(-50%, 20px);
+      background: #17663d;
+      color: var(--white);
+      padding: 11px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .cart-lines {
+      list-style: none;
+      margin-bottom: 14px;
+    }
+
+    .cart-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-line .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 1px var(--border);
+      flex-shrink: 0;
+    }
+
+    .cart-line-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-line-info strong {
+      display: block;
+      color: var(--alma-deep);
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .cart-line-info span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty button {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: none;
+      color: var(--alma-blue);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty button:hover {
+      background: var(--alma-light);
+    }
+
+    .qty span {
+      min-width: 26px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .cart-empty {
+      color: var(--muted);
+      padding: 10px 0 4px;
+    }
+
+    .pack-hint {
+      background: var(--alma-light);
+      color: var(--alma-deep);
+      border-radius: 6px;
+      padding: 10px 13px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pack-hint.ok {
+      background: #e9f7ef;
+      color: #17663d;
+    }
+
+    .pack-hint[hidden],
+    #checkoutFields[hidden],
+    .cart-empty[hidden] {
+      display: none;
+    }
+
+    .totals {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin: 6px 0 16px;
+      font-size: 15px;
+    }
+
+    .totals dd {
+      text-align: right;
+    }
+
+    .totals .discount {
+      color: #17663d;
+      font-weight: 700;
+    }
+
+    .totals .sum {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--alma-deep);
+      padding-top: 6px;
+    }
+
+
+    /* LEVERING-INFO */
+
+    .delivery {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 55px 0;
+    }
+
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .delivery-item {
+      border-left: 3px solid var(--alma-bright);
+      padding: 4px 18px;
+    }
+
+    .delivery-item strong {
+      display: block;
+      color: var(--alma-blue);
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .delivery-item span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+
+    /* DIALOGER */
+
+    dialog {
+      margin: auto;
+      border: none;
+      border-radius: 12px;
+      padding: 0;
+      width: min(560px, 94vw);
+      max-height: 92vh;
+      box-shadow: 0 25px 60px rgba(7,45,75,0.35);
+      color: var(--text);
+    }
+
+    dialog::backdrop {
+      background: rgba(4, 31, 52, 0.6);
+    }
+
+    .dialog-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dialog-head h2 {
+      color: var(--alma-deep);
+      font-size: 19px;
+    }
+
+    .close {
+      background: none;
+      border: none;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+    }
+
+    .dialog-body {
+      padding: 20px;
+    }
+
+
+
+
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label,
+    legend {
+      display: block;
+      color: var(--alma-deep);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--white);
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--alma-bright);
+      box-shadow: 0 0 0 3px rgba(8,105,174,.12);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    fieldset {
+      border: none;
+      margin-bottom: 14px;
+    }
+
+    .delivery-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 12px;
+      cursor: pointer;
+      font-weight: 400;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .option input {
+      width: auto;
+      accent-color: var(--alma-blue);
+    }
+
+    .option .opt-price {
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--alma-deep);
+      white-space: nowrap;
+    }
+
+    .option:has(input:checked) {
+      border-color: var(--alma-blue);
+      background: var(--alma-light);
+    }
+
+    .address-fields[hidden] {
+      display: none;
+    }
+
+
+
+    .terms-check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .terms-check input {
+      width: auto;
+      margin-top: 4px;
+      accent-color: var(--alma-blue);
+    }
+
+    .vipps-note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #fff4ef;
+      border-left: 3px solid var(--vipps);
+      padding: 11px 13px;
+      font-size: 14px;
+      color: #6b3a26;
+      margin-bottom: 16px;
+    }
+
+    .submit {
+      width: 100%;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #e9f7ef;
+      color: #17663d;
+      border: 1px solid #b9dfca;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fff2f2;
+      color: #9a2929;
+      border: 1px solid #edc5c5;
+    }
+
+
+    /* NETTBRETT */
+
+    @media (max-width: 900px) {
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+    }
+
+
+    /* MOBIL */
+
     @media (max-width: 600px) {
 
-      header {
-        padding: 18px 5%;
+      .hero {
+        padding: 45px 0 60px;
       }
 
-      .logo img {
-        width: 220px;
-      }
-
-      p {
+      .hero p {
         font-size: 17px;
+      }
+
+      .product-grid,
+      .delivery-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .products {
+        padding: 45px 0 60px;
+      }
+
+      dialog {
+        width: 100vw;
+        max-width: 100vw;
+        max-height: 100dvh;
+        height: 100dvh;
+        border-radius: 0;
+        margin: 0;
+      }
+
+      /* Hindrer at iPhone zoomer inn i skjemafelt */
+      input,
+      select,
+      textarea {
+        font-size: 16px;
+      }
+
+      .cart-button {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        justify-content: center;
+      }
+
+      .site-footer {
+        padding-bottom: 100px;
       }
 
     }
@@ -145,51 +818,671 @@
 
 <body>
 
-<header>
+<header class="site-header">
 
-  <a class="logo" href="index.html">
+  <div class="container header-inner">
 
-    <img
-      src="alma-logo.png"
-      alt="Alma Produksjon og Utleie"
-    >
+    <a class="logo" href="index.html">
+      <img src="alma-logo-meny.png" alt="Alma Produksjon og Utleie" width="923" height="240">
+    </a>
 
-  </a>
+    <nav class="site-nav" id="mainNav" aria-label="Hovedmeny">
+      <a href="index.html#tjenester">Tjenester</a>
+      <a href="produkter.html" aria-current="page">Produkter</a>
+      <a href="utleie.html">Utleie</a>
+      <a href="index.html#slik-fungerer-det">Slik fungerer det</a>
+      <a href="index.html#om">Om Alma</a>
+      <a class="nav-contact" href="index.html#kontakt">Kontakt</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="mainNav">☰</button>
+
+  </div>
 
 </header>
 
 
 <main>
 
-  <div class="content">
+  <!-- HERO -->
 
-    <span class="label">
-      Alma Produksjon og Utleie
-    </span>
+  <section class="hero">
 
-    <h1>
-      Alma Produkter
-    </h1>
+    <div class="container">
 
-    <p>
-      Vi jobber med utvikling av egne produkter
-      og praktiske løsninger for både privatpersoner
-      og bedrifter.
-      <br><br>
-      Denne siden er under utarbeidelse.
-      Mer informasjon kommer snart.
-    </p>
+      <span class="eyebrow">Alma Produkter</span>
 
-    <a
-      href="index.html"
-      class="button"
-    >
-      Tilbake til forsiden
-    </a>
+      <h1>Produsert lokalt i Rana</h1>
+
+      <p>
+        Egenutviklede produkter, 3D-printet hos Alma. Først ut er
+        veggfester for batterier og verktøy. Velg farge, send bestilling
+        og betal enkelt med Vipps.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- SLIK BESTILLER DU -->
+
+  <div class="container steps">
+
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <strong>Velg og bestill</strong>
+        <span>Velg produkt, farge og levering, og send bestillingen.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <strong>Betal med Vipps</strong>
+        <span>Du får en Vipps-forespørsel når bestillingen er bekreftet.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <strong>Hent eller få levert</strong>
+        <span>Hent selv, få levert i Rana eller få det tilsendt i posten.</span>
+      </div>
+    </div>
 
   </div>
 
+
+  <!-- PRODUKTER -->
+
+  <section class="products">
+
+    <div class="container">
+
+      <div class="section-head">
+        <h2>Produkter</h2>
+        <p>Alle priser er inkludert MVA.</p>
+      </div>
+
+      <div class="offer" id="offer">
+        <strong>Pakketilbud: 10 valgfrie holdere for 500 kr</strong>
+        <span>Bland typer og farger fritt – rabatten legges til automatisk i handlekurven.</span>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Fylles ut fra PRODUKTER-listen nederst på siden -->
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- LEVERING -->
+
+  <section class="delivery" id="levering">
+
+    <div class="container delivery-grid">
+
+      <div class="delivery-item">
+        <strong>Hent selv – gratis</strong>
+        <span>Hent i Nesnaveien 1174, Utskarpen, etter avtale.</span>
+      </div>
+
+      <div class="delivery-item">
+        <strong>Levering i Rana – 50 kr</strong>
+        <span>Jeg leverer på døra i Mo i Rana og omegn.</span>
+      </div>
+
+      <div class="delivery-item">
+        <strong>Sendes med post – 99 kr</strong>
+        <span>Sendes med Posten i hele Norge. Normalt 2–5 virkedager.</span>
+      </div>
+
+    </div>
+
+  </section>
+
 </main>
+
+
+<footer class="site-footer">
+
+  <div class="container footer-inner">
+
+    <div>
+      <strong>Alma Produksjon og Utleie V/ Nystad</strong><br>
+      Rana, Nordland · Org.nr. 935 761 786 MVA<br>
+      <a href="mailto:post@almaproduksjon.no">post@almaproduksjon.no</a><br>
+      © 2026 Alma Produksjon og Utleie. Bilder, tekst og design kan ikke brukes uten avtale.
+    </div>
+
+    <div class="footer-links">
+      <a href="salgsbetingelser.html">Salgsbetingelser</a>
+      <a href="utleie.html#betingelser">Leiebetingelser</a>
+      <a href="personvern.html">Personvern</a>
+    </div>
+
+  </div>
+
+</footer>
+
+<script src="site.js"></script>
+
+
+<!-- HANDLEKURV -->
+
+<button class="cart-button" id="cartButton" type="button" hidden>
+  <span class="cart-icon" aria-hidden="true">🛒</span>
+  <span id="cartButtonText">Handlekurv</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="orderDialog" aria-labelledby="orderTitle">
+
+  <div class="dialog-head">
+    <h2 id="orderTitle">Handlekurv</h2>
+    <button class="close" type="button" data-close aria-label="Lukk">×</button>
+  </div>
+
+  <form
+    class="dialog-body"
+    id="orderForm"
+    action="https://formspree.io/f/xjywbyrd"
+    method="POST"
+  >
+
+    <input type="hidden" name="_subject" id="orderSubject" value="Ny bestilling">
+    <input type="hidden" name="Bestilling" id="fOrder">
+    <input type="hidden" name="Antall holdere" id="fCount">
+    <input type="hidden" name="Rabatt" id="fDiscount">
+    <input type="hidden" name="Frakt" id="fShipping">
+    <input type="hidden" name="Totalpris" id="fTotal">
+
+    <ul class="cart-lines" id="cartLines"></ul>
+
+    <p class="cart-empty" id="cartEmpty">Handlekurven er tom.</p>
+
+    <div class="pack-hint" id="packHint"></div>
+
+    <div id="checkoutFields">
+
+      <fieldset>
+        <legend>Levering</legend>
+        <div class="delivery-options" id="deliveryOptions">
+          <!-- Fylles ut fra LEVERING-listen -->
+        </div>
+      </fieldset>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="oName">Navn *</label>
+          <input id="oName" name="Navn" autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="oPhone">Mobil (for Vipps) *</label>
+          <input id="oPhone" name="Mobil" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label for="oEmail">E-post *</label>
+        <input id="oEmail" name="email" type="email" autocomplete="email" required>
+      </div>
+
+      <div class="address-fields" id="addressFields" hidden>
+
+        <div class="form-group">
+          <label for="oAddress">Adresse *</label>
+          <input id="oAddress" name="Adresse" autocomplete="street-address">
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="oZip">Postnummer *</label>
+            <input id="oZip" name="Postnummer" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{4}">
+          </div>
+
+          <div class="form-group">
+            <label for="oCity">Sted *</label>
+            <input id="oCity" name="Sted" autocomplete="address-level2">
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label for="oNote">Kommentar</label>
+        <textarea id="oNote" name="Kommentar" placeholder="F.eks. ønsket hentetidspunkt eller spørsmål"></textarea>
+      </div>
+
+      <dl class="totals" id="totals"></dl>
+
+      <div class="vipps-note">
+        <span>💳</span>
+        <span>
+          Du betaler ikke nå. Når jeg har bekreftet bestillingen,
+          får du en Vipps-forespørsel på mobilnummeret ditt.
+        </span>
+      </div>
+
+      <label class="terms-check">
+        <input type="checkbox" name="Godtar salgsbetingelser" value="Ja" required>
+        <span>
+          Jeg godtar <a href="salgsbetingelser.html" target="_blank">salgsbetingelsene</a>,
+          som også forklarer angreretten.
+        </span>
+      </label>
+
+      <p class="form-legal">
+        Les hvordan opplysningene dine brukes i
+        <a href="personvern.html" target="_blank">personvernerklæringen</a>.
+      </p>
+
+      <button class="button submit" id="orderSubmit" type="submit">
+        Bestill med betalingsplikt
+      </button>
+
+    </div>
+
+    <div class="form-status" id="orderStatus" role="status" aria-live="polite"></div>
+
+  </form>
+
+</dialog>
+
+
+<script>
+
+  /* =========================================================
+     PRODUKTER – rediger denne listen for å endre produktene.
+     - pris: i kroner inkl. MVA
+     - bilder: starten på bildefilnavnet. Bildet for farge nr. 0, 1, 2 …
+       hentes fra f.eks. "bilder/batteriholder-makita-0.webp", "-1.webp" osv.
+       Sett til null for å vise en enkel plassholder.
+     - farger: navn og fargekode (rekkefølgen må passe med bildene)
+     ========================================================= */
+
+  const MAKITA_FARGER = [
+    { navn: "Svart",         kode: "#2a2a2a" },
+    { navn: "Grå",           kode: "#8a949c" },
+    { navn: "Makita-turkis", kode: "#0096a6" }
+  ];
+
+  const METABO_FARGER = [
+    { navn: "Svart",  kode: "#2a2a2a" },
+    { navn: "Grå",    kode: "#8a949c" },
+    { navn: "Grønn",  kode: "#3c8d3c" }
+  ];
+
+  const PRODUKTER = [
+    {
+      id: "batteriholder-makita",
+      navn: "Batteriholder Makita 18V",
+      beskrivelse: "Veggfeste for Makita 18V LXT-batterier. Skru den opp på vegg, hylle eller arbeidsbenk og få batteriene i orden.",
+      pris: 55,
+      merke: null,
+      bilder: "bilder/batteriholder-makita",
+      farger: MAKITA_FARGER
+    },
+    {
+      id: "verktoyholder-makita",
+      navn: "Verktøyholder Makita 18V",
+      beskrivelse: "Heng opp Makita 18V-verktøy der batteriet sitter. Ryddig oppheng for drill, sag, slipemaskin og lignende.",
+      pris: 55,
+      merke: null,
+      bilder: "bilder/verktoyholder-makita",
+      farger: MAKITA_FARGER
+    },
+    {
+      id: "batteriholder-metabo-hikoki",
+      navn: "Batteriholder Metabo / HiKOKI 18V",
+      beskrivelse: "Veggfeste for 18V-batterier fra Metabo og HiKOKI. Skrus fast på vegg, hylle eller arbeidsbenk.",
+      pris: 55,
+      merke: null,
+      bilder: "bilder/batteriholder-metabo-hikoki",
+      farger: METABO_FARGER
+    },
+    {
+      id: "verktoyholder-metabo",
+      navn: "Verktøyholder Metabo / HiKOKI 18V",
+      beskrivelse: "Heng opp 18V-verktøy fra Metabo og HiKOKI der batteriet sitter. Gir fast plass til hvert verktøy på veggen.",
+      pris: 55,
+      merke: null,
+      bilder: "bilder/verktoyholder-metabo",
+      farger: METABO_FARGER
+    }
+  ];
+
+  /* PAKKEPRIS – hvert fulle sett på 10 valgfrie holdere koster 500 kr.
+     Resten regnes med vanlig stykkpris. Sett til null for å slå av. */
+
+  const PAKKE = { antall: 10, pris: 500 };
+
+  /* LEVERING – navn, pris i kroner, og om adresse må fylles inn */
+
+  const LEVERING = [
+    { id: "hent",  navn: "Hent selv i Utskarpen", pris: 0,  adresse: false },
+    { id: "rana",  navn: "Levering i Rana",       pris: 50, adresse: true  },
+    { id: "post",  navn: "Sendes med post",       pris: 99, adresse: true  }
+  ];
+
+
+  /* ========================================================= */
+
+  const kr = n => n.toLocaleString("nb-NO") + " kr";
+
+  const valgtFarge = {};   // produkt-id -> fargeindeks
+
+  const bildeFor = (p, i) => `${p.bilder}-${i}.webp`;
+
+  const placeholderSvg = farge => `
+    <svg viewBox="0 0 100 100" aria-hidden="true" fill="${farge}">
+      <rect x="20" y="78" width="60" height="12" rx="3"/>
+      <rect x="34" y="18" width="32" height="62" rx="5"/>
+    </svg>`;
+
+
+  /* Tegn produktkort */
+
+  const grid = document.getElementById("productGrid");
+
+  PRODUKTER.forEach(p => {
+
+    valgtFarge[p.id] = 0;
+
+    const card = document.createElement("article");
+    card.className = "product";
+    card.dataset.id = p.id;
+
+    card.innerHTML = `
+      <div class="product-image">
+        ${p.merke ? `<span class="badge">${p.merke}</span>` : ""}
+        ${p.bilder
+          ? `<img src="${bildeFor(p, 0)}" alt="${p.navn} i ${p.farger[0].navn.toLowerCase()}" loading="lazy">`
+          : placeholderSvg(p.farger[0].kode)}
+      </div>
+      <div class="product-body">
+        <h3>${p.navn}</h3>
+        <p class="product-desc">${p.beskrivelse}</p>
+        <div class="color-label">Farge: <strong>${p.farger[0].navn}</strong></div>
+        <div class="swatches" role="radiogroup" aria-label="Farge for ${p.navn}">
+          ${p.farger.map((f, i) => `
+            <button type="button" class="swatch" role="radio"
+              aria-checked="${i === 0}" aria-label="${f.navn}" title="${f.navn}"
+              data-index="${i}" style="background:${f.kode}"></button>`).join("")}
+        </div>
+        <div class="product-foot">
+          <div class="price">${kr(p.pris)}<small>inkl. MVA</small></div>
+          <button class="button order" type="button">Legg i kurv</button>
+        </div>
+      </div>`;
+
+    card.querySelectorAll(".swatch").forEach(s =>
+      s.addEventListener("click", () => velgFarge(p, Number(s.dataset.index)))
+    );
+
+    card.querySelector(".order").addEventListener("click", () => leggIKurv(p));
+
+    grid.appendChild(card);
+  });
+
+
+  function velgFarge(p, i) {
+
+    valgtFarge[p.id] = i;
+
+    const card = grid.querySelector(`[data-id="${p.id}"]`);
+    card.querySelectorAll(".swatch").forEach(s =>
+      s.setAttribute("aria-checked", Number(s.dataset.index) === i)
+    );
+    card.querySelector(".color-label strong").textContent = p.farger[i].navn;
+
+    const svg = card.querySelector(".product-image svg");
+    if (svg) svg.setAttribute("fill", p.farger[i].kode);
+
+    const img = card.querySelector(".product-image img");
+    if (img) {
+      img.src = bildeFor(p, i);
+      img.alt = `${p.navn} i ${p.farger[i].navn.toLowerCase()}`;
+    }
+
+  }
+
+
+  /* Dialoger */
+
+  document.querySelectorAll("[data-close]").forEach(b =>
+    b.addEventListener("click", () => b.closest("dialog").close())
+  );
+
+  document.querySelectorAll("dialog").forEach(d =>
+    d.addEventListener("click", e => { if (e.target === d) d.close(); })
+  );
+
+
+  /* Handlekurv */
+
+  const orderDialog = document.getElementById("orderDialog");
+  const orderForm = document.getElementById("orderForm");
+  const cartLinesEl = document.getElementById("cartLines");
+  const cartButton = document.getElementById("cartButton");
+  const deliveryBox = document.getElementById("deliveryOptions");
+  const addressFields = document.getElementById("addressFields");
+  const orderStatus = document.getElementById("orderStatus");
+  const orderSubmit = document.getElementById("orderSubmit");
+  const toast = document.getElementById("toast");
+
+  const LAGRING = "alma-handlekurv";
+
+  // Kurven: [{ id, farge (indeks), antall }]
+  let kurv = [];
+  try {
+    kurv = JSON.parse(localStorage.getItem(LAGRING)) || [];
+    kurv = kurv.filter(l => PRODUKTER.some(p => p.id === l.id));
+  } catch { kurv = []; }
+
+  function lagreKurv() {
+    try { localStorage.setItem(LAGRING, JSON.stringify(kurv)); } catch {}
+  }
+
+  const produkt = id => PRODUKTER.find(p => p.id === id);
+
+  function beregn() {
+    const antall = kurv.reduce((sum, l) => sum + l.antall, 0);
+    const ordinaer = kurv.reduce((sum, l) => sum + l.antall * produkt(l.id).pris, 0);
+
+    let pakker = 0;
+    let varer = ordinaer;
+
+    if (PAKKE && antall >= PAKKE.antall) {
+      // Pakkeprisen gjelder hvert fulle sett. De dyreste varene tas med
+      // i pakkene først, så kunden alltid får best mulig pris.
+      const priser = kurv
+        .flatMap(l => Array(l.antall).fill(produkt(l.id).pris))
+        .sort((a, b) => b - a);
+      pakker = Math.floor(antall / PAKKE.antall);
+      const iPakker = pakker * PAKKE.antall;
+      const rest = priser.slice(iPakker).reduce((a, b) => a + b, 0);
+      varer = Math.min(ordinaer, pakker * PAKKE.pris + rest);
+    }
+
+    const lev = valgtLevering();
+    const frakt = antall ? lev.pris : 0;
+
+    return { antall, ordinaer, pakker, varer, rabatt: ordinaer - varer, frakt, total: varer + frakt, lev };
+  }
+
+  function visToast(tekst) {
+    toast.textContent = tekst;
+    toast.classList.add("show");
+    clearTimeout(visToast.t);
+    visToast.t = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  function leggIKurv(p) {
+    const farge = valgtFarge[p.id];
+    const linje = kurv.find(l => l.id === p.id && l.farge === farge);
+    if (linje) linje.antall++;
+    else kurv.push({ id: p.id, farge, antall: 1 });
+    lagreKurv();
+    oppdaterKurv();
+    visToast(`${p.navn} (${p.farger[farge].navn.toLowerCase()}) lagt i kurven`);
+  }
+
+  function endreAntall(i, delta) {
+    kurv[i].antall += delta;
+    if (kurv[i].antall < 1) kurv.splice(i, 1);
+    lagreKurv();
+    oppdaterKurv();
+  }
+
+  deliveryBox.innerHTML = LEVERING.map((l, i) => `
+    <label class="option">
+      <input type="radio" name="Levering" value="${l.navn}" data-index="${i}" ${i === 0 ? "checked" : ""}>
+      ${l.navn}
+      <span class="opt-price">${l.pris ? kr(l.pris) : "Gratis"}</span>
+    </label>`).join("");
+
+  function valgtLevering() {
+    const i = Number(deliveryBox.querySelector("input:checked").dataset.index);
+    return LEVERING[i];
+  }
+
+  function oppdaterKurv() {
+
+    const b = beregn();
+
+    // Flytende knapp
+    cartButton.hidden = b.antall === 0;
+    document.getElementById("cartButtonText").textContent =
+      `Handlekurv (${b.antall}) · ${kr(b.varer)}`;
+
+    // Varelinjer
+    cartLinesEl.innerHTML = kurv.map((l, i) => {
+      const p = produkt(l.id);
+      const f = p.farger[l.farge];
+      return `
+        <li class="cart-line">
+          <span class="dot" style="background:${f.kode}"></span>
+          <div class="cart-line-info">
+            <strong>${p.navn}</strong>
+            <span>${f.navn} · ${kr(p.pris)} per stk</span>
+          </div>
+          <div class="qty" aria-label="Antall">
+            <button type="button" data-i="${i}" data-d="-1" aria-label="Færre">−</button>
+            <span>${l.antall}</span>
+            <button type="button" data-i="${i}" data-d="1" aria-label="Flere">+</button>
+          </div>
+        </li>`;
+    }).join("");
+
+    document.getElementById("cartEmpty").hidden = b.antall > 0;
+    document.getElementById("checkoutFields").hidden = b.antall === 0;
+
+    // Hint om pakkepris
+    const hint = document.getElementById("packHint");
+    if (PAKKE && b.antall > 0) {
+      const mangler = PAKKE.antall - (b.antall % PAKKE.antall);
+      hint.hidden = false;
+      hint.className = "pack-hint" + (b.pakker && mangler === PAKKE.antall ? " ok" : "");
+      hint.textContent = b.pakker && mangler === PAKKE.antall
+        ? `Pakkepris aktivert: ${b.pakker} × ${PAKKE.antall} stk for ${kr(PAKKE.pris)}.`
+        : `Legg til ${mangler} holder${mangler > 1 ? "e" : ""} til, så får du ${PAKKE.antall} for ${kr(PAKKE.pris)}.`;
+    } else {
+      hint.hidden = true;
+    }
+
+    // Summering
+    document.getElementById("totals").innerHTML = `
+      <dt>${b.antall} holder${b.antall === 1 ? "" : "e"}</dt><dd>${kr(b.ordinaer)}</dd>
+      ${b.rabatt ? `<dt class="discount">Pakkerabatt</dt><dd class="discount">−${kr(b.rabatt)}</dd>` : ""}
+      <dt>Frakt (${b.lev.navn.toLowerCase()})</dt><dd>${b.frakt ? kr(b.frakt) : "Gratis"}</dd>
+      <dt class="sum">Totalt</dt><dd class="sum">${kr(b.total)}</dd>`;
+
+    // Skjulte felt til e-posten
+    document.getElementById("fOrder").value = kurv.map(l => {
+      const p = produkt(l.id);
+      return `${l.antall} × ${p.navn} (${p.farger[l.farge].navn})`;
+    }).join("\n");
+    document.getElementById("fCount").value = b.antall;
+    document.getElementById("fDiscount").value = b.rabatt ? kr(b.rabatt) : "Ingen";
+    document.getElementById("fShipping").value = `${b.lev.navn}: ${b.frakt ? kr(b.frakt) : "gratis"}`;
+    document.getElementById("fTotal").value = kr(b.total);
+    document.getElementById("orderSubject").value = `Ny bestilling: ${b.antall} holder${b.antall === 1 ? "" : "e"}, ${kr(b.total)}`;
+
+    // Adresse ved levering/post
+    addressFields.hidden = !b.lev.adresse;
+    ["oAddress", "oZip", "oCity"].forEach(id =>
+      document.getElementById(id).required = b.lev.adresse
+    );
+  }
+
+  cartLinesEl.addEventListener("click", e => {
+    const knapp = e.target.closest("button[data-i]");
+    if (knapp) endreAntall(Number(knapp.dataset.i), Number(knapp.dataset.d));
+  });
+
+  deliveryBox.addEventListener("change", oppdaterKurv);
+
+  cartButton.addEventListener("click", () => {
+    orderStatus.className = "form-status";
+    orderStatus.textContent = "";
+    orderSubmit.disabled = false;
+    oppdaterKurv();
+    orderDialog.showModal();
+  });
+
+  orderForm.addEventListener("submit", async e => {
+
+    e.preventDefault();
+    oppdaterKurv();
+    if (!kurv.length) return;
+
+    orderSubmit.disabled = true;
+    orderSubmit.textContent = "Sender …";
+
+    try {
+      const res = await fetch(orderForm.action, {
+        method: "POST",
+        body: new FormData(orderForm),
+        headers: { Accept: "application/json" }
+      });
+
+      if (!res.ok) throw new Error();
+
+      kurv = [];
+      lagreKurv();
+      orderForm.reset();
+      oppdaterKurv();
+      document.getElementById("cartEmpty").hidden = true;
+
+      orderStatus.className = "form-status success";
+      orderStatus.textContent =
+        "Takk! Bestillingen er mottatt. Du hører fra meg snart med bekreftelse og Vipps-forespørsel.";
+
+    } catch {
+      orderStatus.className = "form-status error";
+      orderStatus.textContent =
+        "Bestillingen kunne ikke sendes. Prøv igjen, eller send e-post til post@almaproduksjon.no.";
+      orderSubmit.disabled = false;
+    }
+
+    orderSubmit.textContent = "Bestill med betalingsplikt";
+  });
+
+  oppdaterKurv();
+
+</script>
 
 </body>
 

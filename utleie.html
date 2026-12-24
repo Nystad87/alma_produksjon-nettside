@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="no">
 
@@ -8,14 +7,29 @@
 
   <title>Utleie | Alma Produksjon og Utleie</title>
 
+  <meta
+    name="description"
+    content="Lei verktøy og utstyr lokalt på Helgeland: strømstasjon, luftrenser, Kärcher rengjøringsmaskiner og Makita-verktøy. Hent i Utskarpen eller få det levert."
+  >
+
+  <link rel="stylesheet" href="site.css">
+
   <style>
 
     :root {
+      --alma-dark: #06385f;
       --alma-deep: #072d4b;
       --alma-blue: #075493;
       --alma-bright: #0869ae;
       --alma-light: #eaf4fb;
+      --alma-soft: #f5f9fc;
+
       --white: #ffffff;
+      --text: #17242e;
+      --muted: #627381;
+      --border: #d6e2eb;
+
+      --shadow: 0 10px 30px rgba(7, 45, 75, 0.10);
     }
 
     * {
@@ -24,123 +38,789 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--alma-soft);
+      line-height: 1.6;
+    }
 
+    .container {
+      width: min(1160px, 92%);
+      margin: auto;
+    }
+
+
+    /* HERO */
+
+    .hero {
       background:
-        radial-gradient(
-          circle at 85% 20%,
-          rgba(255,255,255,0.12),
-          transparent 30%
-        ),
-        linear-gradient(
-          135deg,
-          var(--alma-deep) 0%,
-          var(--alma-blue) 55%,
-          var(--alma-bright) 100%
-        );
-
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.12), transparent 30%),
+        linear-gradient(135deg, var(--alma-deep) 0%, var(--alma-blue) 55%, var(--alma-bright) 100%);
       color: var(--white);
-
-      min-height: 100vh;
+      padding: 70px 0 75px;
     }
 
-    header {
-      background: var(--white);
-
-      padding: 20px 4%;
-
-      box-shadow: 0 2px 12px rgba(7,45,75,0.08);
-    }
-
-    .logo img {
-      width: 300px;
-      max-width: 80%;
-
-      display: block;
-    }
-
-    main {
-      min-height: calc(100vh - 100px);
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 60px 25px;
-    }
-
-    .content {
-      max-width: 750px;
-      text-align: center;
-    }
-
-    .label {
-      display: block;
-
+    .eyebrow {
+      display: inline-block;
       color: #d7ecfb;
-
       text-transform: uppercase;
       letter-spacing: 2px;
-
       font-size: 13px;
       font-weight: 700;
+      margin-bottom: 14px;
+    }
 
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -1px;
       margin-bottom: 18px;
     }
 
-    h1 {
-      font-size: clamp(42px, 7vw, 68px);
-
-      line-height: 1.05;
-
-      margin-bottom: 24px;
-    }
-
-    p {
-      color: #e8f2f8;
-
+    .hero p {
+      max-width: 700px;
       font-size: 19px;
-      line-height: 1.7;
-
-      margin-bottom: 35px;
+      color: #e8f2f8;
     }
 
-    .button {
-      display: inline-block;
 
+    /* STEG */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: -32px;
+    }
+
+    .step {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step .num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--alma-light);
+      color: var(--alma-blue);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step strong {
+      display: block;
+      color: var(--alma-deep);
+      margin-bottom: 2px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+
+    /* UTSTYR */
+
+    .equipment {
+      padding: 60px 0 70px;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      color: var(--alma-deep);
+      font-size: clamp(26px, 4vw, 34px);
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .filter {
       background: var(--white);
       color: var(--alma-blue);
-
-      text-decoration: none;
-
-      padding: 14px 24px;
-
-      border-radius: 5px;
-
-      font-size: 15px;
-      font-weight: 700;
-
-      transition: 0.2s;
+      border: 1px solid #b9d4e6;
+      border-radius: 30px;
+      padding: 8px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .button:hover {
+    .filter:hover {
       background: var(--alma-light);
+    }
+
+    .filter[aria-pressed="true"] {
+      background: var(--alma-blue);
+      border-color: var(--alma-blue);
+      color: var(--white);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(7,45,75,0.04);
+    }
+
+    .item[hidden] {
+      display: none;
+    }
+
+    .item-image {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(160deg, #f1f6fa, #dfeaf2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-image svg {
+      width: 38%;
+      height: auto;
+      color: var(--alma-blue);
+      opacity: .75;
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(7,45,75,0.88);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+    }
+
+    .placeholder-note {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .item-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .item h3 {
+      color: var(--alma-deep);
+      font-size: 19px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .item-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .item-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .item-meta strong {
       color: var(--alma-deep);
     }
 
+    .item-warn {
+      font-size: 13px;
+      background: #fff8e6;
+      color: #6d5410;
+      border-left: 3px solid #e2b23a;
+      padding: 7px 10px;
+      margin: 8px 0 4px;
+    }
+
+    .prices {
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .price-table {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .price-table div {
+      padding: 8px 4px;
+    }
+
+    .price-table div + div {
+      border-left: 1px solid var(--border);
+    }
+
+    .price-table small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .price-table strong {
+      color: var(--alma-deep);
+      font-size: 17px;
+    }
+
+    .price-deal {
+      background: var(--alma-light);
+      color: var(--alma-deep);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .price-deal small {
+      display: block;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+
+    /* KNAPPER */
+
+    .button {
+      display: inline-block;
+      border: none;
+      background: var(--alma-bright);
+      color: var(--white);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background .2s;
+    }
+
+    .button:hover {
+      background: var(--alma-deep);
+    }
+
+    .button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    .item .add {
+      width: 100%;
+    }
+
+    .item .add.added {
+      background: #17663d;
+    }
+
+
+    /* BETINGELSER */
+
+    .terms {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 60px 0;
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .terms h2 {
+      color: var(--alma-deep);
+      font-size: clamp(24px, 4vw, 30px);
+      margin-bottom: 18px;
+    }
+
+    .terms h3 {
+      color: var(--alma-blue);
+      font-size: 17px;
+      margin: 18px 0 6px;
+    }
+
+    .terms h3:first-of-type {
+      margin-top: 0;
+    }
+
+    .terms ul {
+      list-style: none;
+    }
+
+    .terms li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .terms li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--alma-bright);
+      font-weight: 700;
+    }
+
+    .delivery-box {
+      background: var(--alma-light);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .delivery-box .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #cfe1ee;
+    }
+
+    .delivery-box .row:last-of-type {
+      border-bottom: none;
+    }
+
+    .delivery-box .row strong {
+      color: var(--alma-deep);
+      white-space: nowrap;
+    }
+
+    .delivery-box p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+
+    /* FORESPØRSEL-KNAPP OG TOAST */
+
+    .request-button {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--alma-deep);
+      color: var(--white);
+      border: none;
+      border-radius: 40px;
+      padding: 14px 22px;
+      font: inherit;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(7,45,75,0.35);
+      cursor: pointer;
+    }
+
+    .request-button[hidden] {
+      display: none;
+    }
+
+    .request-button:hover {
+      background: var(--alma-blue);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 90px;
+      z-index: 60;
+      transform: translate(-50%, 20px);
+      background: #17663d;
+      color: var(--white);
+      padding: 11px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+
+    /* DIALOG */
+
+    dialog {
+      margin: auto;
+      border: none;
+      border-radius: 12px;
+      padding: 0;
+      width: min(580px, 94vw);
+      max-height: 92vh;
+      box-shadow: 0 25px 60px rgba(7,45,75,0.35);
+      color: var(--text);
+    }
+
+    dialog::backdrop {
+      background: rgba(4, 31, 52, 0.6);
+    }
+
+    .dialog-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dialog-head h2 {
+      color: var(--alma-deep);
+      font-size: 19px;
+    }
+
+    .close {
+      background: none;
+      border: none;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+    }
+
+    .dialog-body {
+      padding: 20px;
+    }
+
+    .req-lines {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .req-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .req-line div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .req-line strong {
+      display: block;
+      color: var(--alma-deep);
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .req-line span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .remove {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .remove:hover {
+      background: #fff2f2;
+      color: #9a2929;
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 6px 0 10px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label,
+    legend {
+      display: block;
+      color: var(--alma-deep);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--white);
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--alma-bright);
+      box-shadow: 0 0 0 3px rgba(8,105,174,.12);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    fieldset {
+      border: none;
+      margin-bottom: 14px;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 12px;
+      cursor: pointer;
+      font-weight: 400;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .option input {
+      width: auto;
+      accent-color: var(--alma-blue);
+    }
+
+    .option .opt-price {
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--alma-deep);
+      white-space: nowrap;
+    }
+
+    .option:has(input:checked) {
+      border-color: var(--alma-blue);
+      background: var(--alma-light);
+    }
+
+    .address-fields[hidden],
+    #requestFields[hidden],
+    .empty[hidden] {
+      display: none;
+    }
+
+    .info-note {
+      background: var(--alma-light);
+      color: var(--alma-deep);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .terms-check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .terms-check input {
+      width: auto;
+      margin-top: 4px;
+      accent-color: var(--alma-blue);
+    }
+
+    .submit {
+      width: 100%;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #e9f7ef;
+      color: #17663d;
+      border: 1px solid #b9dfca;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fff2f2;
+      color: #9a2929;
+      border: 1px solid #edc5c5;
+    }
+
+
+    /* BILDEKREDITERING */
+
+    .credits {
+      padding: 26px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .credits a {
+      color: var(--muted);
+    }
+
+
+    /* NETTBRETT */
+
+    @media (max-width: 900px) {
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .terms-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+    }
+
+
+    /* MOBIL */
+
     @media (max-width: 600px) {
 
-      header {
-        padding: 18px 5%;
+      .hero {
+        padding: 45px 0 60px;
       }
 
-      .logo img {
-        width: 220px;
-      }
-
-      p {
+      .hero p {
         font-size: 17px;
+      }
+
+      .equipment {
+        padding: 45px 0 55px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      dialog {
+        width: 100vw;
+        max-width: 100vw;
+        max-height: 100dvh;
+        height: 100dvh;
+        border-radius: 0;
+        margin: 0;
+      }
+
+      /* Hindrer at iPhone zoomer inn i skjemafelt */
+      input,
+      textarea {
+        font-size: 16px;
+      }
+
+      .request-button {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        justify-content: center;
+      }
+
+      .site-footer {
+        padding-bottom: 100px;
       }
 
     }
@@ -151,50 +831,757 @@
 
 <body>
 
-<header>
+<header class="site-header">
 
-  <a class="logo" href="index.html">
+  <div class="container header-inner">
 
-    <img
-      src="alma-logo.png"
-      alt="Alma Produksjon og Utleie"
-    >
+    <a class="logo" href="index.html">
+      <img src="alma-logo-meny.png" alt="Alma Produksjon og Utleie" width="923" height="240">
+    </a>
 
-  </a>
+    <nav class="site-nav" id="mainNav" aria-label="Hovedmeny">
+      <a href="index.html#tjenester">Tjenester</a>
+      <a href="produkter.html">Produkter</a>
+      <a href="utleie.html" aria-current="page">Utleie</a>
+      <a href="index.html#slik-fungerer-det">Slik fungerer det</a>
+      <a href="index.html#om">Om Alma</a>
+      <a class="nav-contact" href="index.html#kontakt">Kontakt</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="mainNav">☰</button>
+
+  </div>
 
 </header>
 
 
 <main>
 
-  <div class="content">
+  <!-- HERO -->
 
-    <span class="label">
-      Alma Produksjon og Utleie
-    </span>
+  <section class="hero">
 
-    <h1>
-      Alma Utleie
-    </h1>
+    <div class="container">
 
-    <p>
-      Alma skal tilby utleie av nyttig verktøy,
-      maskiner og utstyr til privatpersoner og bedrifter.
-      <br><br>
-      Denne siden er under utarbeidelse.
-      Mer informasjon kommer snart.
-    </p>
+      <span class="eyebrow">Alma Utleie</span>
 
-    <a
-      href="index.html"
-      class="button"
-    >
-      Tilbake til forsiden
-    </a>
+      <h1>Lei verktøy og utstyr på Helgeland</h1>
+
+      <p>
+        Strømstasjon, luftrenser, rengjøringsmaskiner og Makita-verktøy
+        til hytta, oppussingen eller jobben. Hentes i Utskarpen,
+        eller levert og hentet hos deg.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- SLIK LEIER DU -->
+
+  <div class="container steps">
+
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <strong>Send forespørsel</strong>
+        <span>Velg utstyr og datoer, og send en uforpliktende forespørsel.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <strong>Få bekreftelse</strong>
+        <span>Jeg bekrefter at utstyret er ledig, og avtaler pris og tidspunkt.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <strong>Hent eller få levert</strong>
+        <span>Hent i Utskarpen, eller få levert og hentet for 200 kr.</span>
+      </div>
+    </div>
 
   </div>
 
+
+  <!-- UTSTYR -->
+
+  <section class="equipment">
+
+    <div class="container">
+
+      <div class="section-head">
+        <h2>Utstyr til leie</h2>
+        <p>Priser inkl. MVA. Helg = fredag til mandag. Uke = 7 døgn.</p>
+      </div>
+
+      <div class="filters" id="filters" role="toolbar" aria-label="Filtrer utstyr"></div>
+
+      <div class="grid" id="grid">
+        <!-- Fylles ut fra UTSTYR-listen nederst på siden -->
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BETINGELSER -->
+
+  <section class="terms" id="betingelser">
+
+    <div class="container terms-grid">
+
+      <div>
+
+        <h2>Leiebetingelser</h2>
+
+        <h3>Hvem kan leie</h3>
+        <ul>
+          <li>Utstyret leies kun ut lokalt på Helgeland.</li>
+          <li>Privatpersoner og bedrifter. Gyldig legitimasjon må vises ved utlevering.</li>
+        </ul>
+
+        <h3>Leieperiode og pris</h3>
+        <ul>
+          <li>Prisene gjelder per døgn, helg (fredag–mandag) eller uke (7 døgn), inkl. MVA.</li>
+          <li>Pris for xTool luftrenser og Anker strømstasjon og solcellepaneler avtales for hver forespørsel.</li>
+          <li>Leien bekreftes først når du har fått bekreftelse fra Alma.</li>
+        </ul>
+
+        <h3>Ansvar og retur</h3>
+        <ul>
+          <li>Leietaker er ansvarlig for utstyret i leieperioden og dekker skade eller tap utover normal slitasje.</li>
+          <li>Utstyret skal leveres tilbake rengjort og i samme stand. Tanker på rengjøringsmaskiner skal være tømt og skylt.</li>
+          <li>Batteriverktøy leveres uten batteri. Batteri og lader kan leies i tillegg.</li>
+          <li>Ved bruk av luftrenseren mot kjemikalier eller kraftig støv kan filterslitasje faktureres etter avtale.</li>
+          <li>Feil eller skader meldes til Alma så snart som mulig.</li>
+        </ul>
+
+      </div>
+
+      <div>
+
+        <h2>Henting og levering</h2>
+
+        <div class="delivery-box">
+
+          <div class="row">
+            <span>Hent og lever selv i Utskarpen<br><small>Nesnaveien 1174, 8725 Utskarpen</small></span>
+            <strong>Gratis</strong>
+          </div>
+
+          <div class="row">
+            <span>Levering og henting hos deg<br><small>Innenfor Helgeland</small></span>
+            <strong>+ 200 kr</strong>
+          </div>
+
+          <p>
+            Tidspunkt for henting og levering avtales når forespørselen
+            er bekreftet. Tunge ting som strømstasjonen (ca. 60 kg)
+            anbefales levert.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BILDEKREDITERING -->
+
+  <div class="container credits" id="credits"></div>
+
 </main>
+
+
+<footer class="site-footer">
+
+  <div class="container footer-inner">
+
+    <div>
+      <strong>Alma Produksjon og Utleie V/ Nystad</strong><br>
+      Rana, Nordland · Org.nr. 935 761 786 MVA<br>
+      <a href="mailto:post@almaproduksjon.no">post@almaproduksjon.no</a><br>
+      © 2026 Alma Produksjon og Utleie. Bilder, tekst og design kan ikke brukes uten avtale.
+    </div>
+
+    <div class="footer-links">
+      <a href="salgsbetingelser.html">Salgsbetingelser</a>
+      <a href="utleie.html#betingelser">Leiebetingelser</a>
+      <a href="personvern.html">Personvern</a>
+    </div>
+
+  </div>
+
+</footer>
+
+<script src="site.js"></script>
+
+
+<!-- FORESPØRSEL -->
+
+<button class="request-button" id="requestButton" type="button" hidden>
+  <span aria-hidden="true">📋</span>
+  <span id="requestButtonText">Forespørsel</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="requestDialog" aria-labelledby="requestTitle">
+
+  <div class="dialog-head">
+    <h2 id="requestTitle">Forespørsel om leie</h2>
+    <button class="close" type="button" data-close aria-label="Lukk">×</button>
+  </div>
+
+  <form
+    class="dialog-body"
+    id="requestForm"
+    action="https://formspree.io/f/xjywbyrd"
+    method="POST"
+  >
+
+    <input type="hidden" name="_subject" id="fSubject" value="Ny leieforespørsel">
+    <input type="hidden" name="Utstyr" id="fItems">
+
+    <ul class="req-lines" id="reqLines"></ul>
+
+    <p class="empty" id="reqEmpty">Du har ikke valgt noe utstyr ennå.</p>
+
+    <div id="requestFields">
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="rFrom">Fra dato *</label>
+          <input id="rFrom" name="Fra dato" type="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="rTo">Til dato *</label>
+          <input id="rTo" name="Til dato" type="date" required>
+        </div>
+
+      </div>
+
+      <fieldset>
+        <legend>Henting og levering</legend>
+        <div class="options" id="deliveryOptions">
+          <label class="option">
+            <input type="radio" name="Henting" value="Hent og lever selv i Utskarpen" checked>
+            Hent og lever selv i Utskarpen
+            <span class="opt-price">Gratis</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="Henting" value="Levering og henting (+200 kr)" data-address>
+            Levering og henting hos meg
+            <span class="opt-price">+ 200 kr</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="address-fields" id="addressFields" hidden>
+        <div class="form-group">
+          <label for="rAddress">Leveringsadresse (Helgeland) *</label>
+          <input id="rAddress" name="Leveringsadresse" autocomplete="street-address">
+        </div>
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="rName">Navn *</label>
+          <input id="rName" name="Navn" autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="rPhone">Mobil *</label>
+          <input id="rPhone" name="Mobil" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="rEmail">E-post *</label>
+          <input id="rEmail" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="rCompany">Bedrift (valgfritt)</label>
+          <input id="rCompany" name="Bedrift" autocomplete="organization">
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label for="rNote">Hva skal utstyret brukes til?</label>
+        <textarea id="rNote" name="Kommentar" placeholder="Kort om bruken hjelper meg å gi riktig pris og tilbehør."></textarea>
+      </div>
+
+      <div class="info-note">
+        Forespørselen er uforpliktende. Du får svar med bekreftelse
+        og endelig pris før noe er avtalt.
+      </div>
+
+      <label class="terms-check">
+        <input type="checkbox" name="Godtar leiebetingelser" value="Ja" required>
+        <span>Jeg har lest <a href="#betingelser" data-close-link>leiebetingelsene</a>.</span>
+      </label>
+
+      <p class="form-legal">
+        Les hvordan opplysningene dine brukes i
+        <a href="personvern.html" target="_blank">personvernerklæringen</a>.
+      </p>
+
+      <button class="button submit" id="requestSubmit" type="submit">
+        Send forespørsel
+      </button>
+
+    </div>
+
+    <div class="form-status" id="requestStatus" role="status" aria-live="polite"></div>
+
+  </form>
+
+</dialog>
+
+
+<script>
+
+  /* =========================================================
+     UTSTYR – rediger denne listen for å endre utleiesiden.
+     - pris: { dogn, helg, uke } i kroner inkl. MVA,
+             eller null for «Pris etter avtale»
+     - bilde: filnavn (f.eks. "bilder/utleie/f3800.jpg") eller null
+       for en enkel tegnet plassholder
+     - kreditt: fotograf og lisens for bilder hentet fra nettet
+     ========================================================= */
+
+  const KATEGORIER = {
+    strom:      { navn: "Strøm",            ikon: "strom" },
+    luft:       { navn: "Luftrensing",      ikon: "luft" },
+    rengjoring: { navn: "Rengjøring",       ikon: "rengjoring" },
+    verktoy:    { navn: "Makita-verktøy",   ikon: "verktoy" }
+  };
+
+  const UTEN_BATTERI = "Leveres uten batteri. Lei Makita 18V-batteri og lader i tillegg.";
+
+  const UTSTYR = [
+    {
+      id: "xtool-ap2",
+      kategori: "luft",
+      navn: "xTool SafetyPro AP2 Max luftrenser og avsug",
+      beskrivelse: "Kraftig luftrenser og avsug (ca. 700 m³/t) med 7-trinns filter, blant annet kull- og formaldehydfilter. Fanger støv, røyk, lukt og kjemikaliedamp ved sliping, lakkering, liming, lodding og laser. Passer i små, lukkede rom som ikke kan luftes ut.",
+      tilbehor: "Slange og sugemunnstykke",
+      merknad: "Ved bruk mot kjemikalier eller kraftig støv kan filterslitasje faktureres.",
+      pris: null,
+      bilde: null
+    },
+    {
+      id: "anker-f3800",
+      kategori: "strom",
+      navn: "Anker SOLIX F3800 strømstasjon",
+      beskrivelse: "Stor bærbar strømstasjon på ca. 3,8 kWh og opptil 6000 W. Strøm til hytte, telt, arrangement og byggeplass uten strøm, eller som reservestrøm ved strømbrudd.",
+      tilbehor: "Ladekabel",
+      merknad: "Veier ca. 60 kg. Levering og henting anbefales.",
+      pris: null,
+      bilde: null
+    },
+    {
+      id: "anker-ps200",
+      kategori: "strom",
+      navn: "Anker SOLIX PS200 solcellepanel",
+      beskrivelse: "Sammenleggbart, bærbart solcellepanel på 200 W for lading av strømstasjonen ute. 2 stk tilgjengelig – prisen gjelder per panel. Kan leies sammen med F3800.",
+      tilbehor: "Kabel og MC4-adapter",
+      merknad: null,
+      pris: null,
+      bilde: null
+    },
+    {
+      id: "karcher-puzzi",
+      kategori: "rengjoring",
+      navn: "Kärcher Puzzi 8/1 tekstilrenser",
+      beskrivelse: "Tekstil- og møbelrenser som spyler og suger opp igjen. Dyprens av sofa, stoler, madrasser, bilseter og tepper.",
+      tilbehor: "Håndmunnstykke og slange",
+      merknad: "Tankene skal tømmes og skylles før retur. Rengjøringsmiddel kan kjøpes i tillegg.",
+      pris: { dogn: 350, helg: 525, uke: 1225 },
+      bilde: null
+    },
+    {
+      id: "karcher-sc4",
+      kategori: "rengjoring",
+      navn: "Kärcher SC 4 dampvasker",
+      beskrivelse: "Damprenser for kjemikaliefri rengjøring av fliser, fuger, kjøkken, bad, vinduer og harde gulv.",
+      tilbehor: "Gulvmunnstykke, håndmunnstykke og børster",
+      merknad: "Bruk avkalket eller destillert vann.",
+      pris: { dogn: 250, helg: 375, uke: 875 },
+      bilde: null
+    },
+    {
+      id: "karcher-nt30",
+      kategori: "rengjoring",
+      navn: "Kärcher NT 30/1 Tact Te L industristøvsuger",
+      beskrivelse: "Våt- og tørrsuger på 30 liter med automatisk filterrens og stikkontakt for elektroverktøy. Godkjent for L-klasse støv. For byggstøv, sliping, saging og oppsuging av vann.",
+      tilbehor: "Slange, munnstykker og filter",
+      merknad: null,
+      pris: { dogn: 250, helg: 375, uke: 875 },
+      bilde: null
+    },
+    {
+      id: "makita-sp6000",
+      kategori: "verktoy",
+      navn: "Makita SP6000 dykksag med styreskinne",
+      beskrivelse: "Dykksag (230 V) med styreskinne for helt rette og rene kutt i plater, benkeplater, dører og kryssfiner.",
+      tilbehor: "Styreskinne",
+      merknad: null,
+      pris: { dogn: 250, helg: 375, uke: 875 },
+      bilde: null
+    },
+    {
+      id: "makita-dls600",
+      kategori: "verktoy",
+      navn: "Makita DLS600 kapp- og gjærsag 18V",
+      beskrivelse: "Batteridrevet kapp- og gjærsag (165 mm) for nøyaktig kapping av lister, terrassebord og lekter, også på skrå.",
+      tilbehor: null,
+      merknad: UTEN_BATTERI,
+      pris: { dogn: 200, helg: 300, uke: 700 },
+      bilde: null
+    },
+    {
+      id: "makita-dhs680",
+      kategori: "verktoy",
+      navn: "Makita DHS680 sirkelsag 18V",
+      beskrivelse: "Børsteløs batteri-sirkelsag (165 mm) for kapping av treverk, plater og lekter.",
+      tilbehor: null,
+      merknad: UTEN_BATTERI,
+      pris: { dogn: 200, helg: 300, uke: 700 },
+      bilde: null
+    },
+    {
+      id: "makita-dga506",
+      kategori: "verktoy",
+      navn: "Makita DGA506 vinkelsliper 18V",
+      beskrivelse: "Børsteløs vinkelsliper (125 mm) for kapping og sliping av metall, stein og fliser.",
+      tilbehor: null,
+      merknad: UTEN_BATTERI,
+      pris: { dogn: 150, helg: 225, uke: 525 },
+      bilde: null
+    },
+    {
+      id: "makita-ddf487",
+      kategori: "verktoy",
+      navn: "Makita DDF487 drill/skrutrekker 18V",
+      beskrivelse: "Kompakt børsteløs drill og skrutrekker for boring i tre og metall og skruing.",
+      tilbehor: null,
+      merknad: UTEN_BATTERI,
+      pris: { dogn: 150, helg: 225, uke: 525 },
+      bilde: null
+    },
+    {
+      id: "makita-dtd129",
+      kategori: "verktoy",
+      navn: "Makita DTD129 slagtrekker 18V",
+      beskrivelse: "Børsteløs slagtrekker for lange skruer, terrasse- og konstruksjonsarbeid.",
+      tilbehor: null,
+      merknad: UTEN_BATTERI,
+      pris: { dogn: 150, helg: 225, uke: 525 },
+      bilde: null
+    },
+    {
+      id: "makita-dhg180",
+      kategori: "verktoy",
+      navn: "Makita DHG180 varmluftpistol 18V",
+      beskrivelse: "Batteridrevet varmluftpistol for fjerning av maling og lim, krympeplast, bøying av plast og tining.",
+      tilbehor: null,
+      merknad: UTEN_BATTERI,
+      pris: { dogn: 100, helg: 150, uke: 350 },
+      bilde: null
+    },
+    {
+      id: "makita-bl1850b",
+      kategori: "verktoy",
+      navn: "Makita BL1850B batteri 5,0 Ah + lader",
+      beskrivelse: "LXT 18V-batteri på 5,0 Ah med lader. Leies som tillegg til 18V-verktøyene.",
+      tilbehor: "Lader",
+      merknad: null,
+      pris: { dogn: 50, helg: 75, uke: 175 },
+      bilde: null
+    },
+    {
+      id: "makita-sk104",
+      kategori: "verktoy",
+      navn: "Makita SK104 krysslaser med stativ",
+      beskrivelse: "Krysslaser med horisontal og vertikal linje for montering av skap, hyller, fliser og lister.",
+      tilbehor: "Stativ",
+      merknad: null,
+      pris: { dogn: 150, helg: 225, uke: 525 },
+      bilde: null
+    }
+  ];
+
+
+  /* ========================================================= */
+
+  const kr = n => n.toLocaleString("nb-NO") + " kr";
+
+  // Enkle tegnede plassholdere per kategori
+  const IKONER = {
+    strom: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+      <rect x="10" y="16" width="44" height="36" rx="5"/><path d="M22 16v-6h20v6"/><path d="M34 24l-8 12h10l-6 10"/></svg>`,
+    luft: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+      <rect x="14" y="8" width="36" height="48" rx="5"/><circle cx="32" cy="28" r="10"/><path d="M32 18v20M22 28h20M25 21l14 14M39 21L25 35"/><path d="M22 48h20"/></svg>`,
+    rengjoring: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+      <path d="M32 6c8 11 14 19 14 27a14 14 0 0 1-28 0c0-8 6-16 14-27z"/><path d="M26 36a6 6 0 0 0 6 6"/></svg>`,
+    verktoy: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 18h30l6 6v8H14l-6-6z"/><path d="M44 24h8"/><path d="M22 32l-4 22h10l3-22"/><rect x="16" y="54" width="14" height="4" rx="1"/></svg>`
+  };
+
+  const valgt = new Set();
+
+  try {
+    JSON.parse(sessionStorage.getItem("alma-leie") || "[]")
+      .filter(id => UTSTYR.some(u => u.id === id))
+      .forEach(id => valgt.add(id));
+  } catch {}
+
+  function lagre() {
+    try { sessionStorage.setItem("alma-leie", JSON.stringify([...valgt])); } catch {}
+  }
+
+
+  /* Filterknapper */
+
+  const filters = document.getElementById("filters");
+  let aktivtFilter = "alle";
+
+  const filterValg = [["alle", "Alle"], ...Object.entries(KATEGORIER).map(([k, v]) => [k, v.navn])];
+
+  filters.innerHTML = filterValg.map(([k, navn]) =>
+    `<button type="button" class="filter" data-k="${k}" aria-pressed="${k === "alle"}">${navn}</button>`
+  ).join("");
+
+  filters.addEventListener("click", e => {
+    const b = e.target.closest(".filter");
+    if (!b) return;
+    aktivtFilter = b.dataset.k;
+    filters.querySelectorAll(".filter").forEach(f =>
+      f.setAttribute("aria-pressed", f === b)
+    );
+    document.querySelectorAll(".item").forEach(el =>
+      el.hidden = aktivtFilter !== "alle" && el.dataset.k !== aktivtFilter
+    );
+  });
+
+
+  /* Utstyrskort */
+
+  const grid = document.getElementById("grid");
+
+  UTSTYR.forEach(u => {
+
+    const kat = KATEGORIER[u.kategori];
+    const el = document.createElement("article");
+    el.className = "item";
+    el.dataset.k = u.kategori;
+    el.dataset.id = u.id;
+
+    const prisHtml = u.pris
+      ? `<div class="price-table">
+           <div><small>Døgn</small><strong>${kr(u.pris.dogn)}</strong></div>
+           <div><small>Helg</small><strong>${kr(u.pris.helg)}</strong></div>
+           <div><small>Uke</small><strong>${kr(u.pris.uke)}</strong></div>
+         </div>`
+      : `<div class="price-deal">Pris etter avtale<small>Send forespørsel, så får du et tilbud.</small></div>`;
+
+    el.innerHTML = `
+      <div class="item-image">
+        <span class="tag">${kat.navn}</span>
+        ${u.bilde
+          ? `<img src="${u.bilde}" alt="${u.navn}" loading="lazy">`
+          : IKONER[kat.ikon] + `<span class="placeholder-note">Bilde kommer</span>`}
+      </div>
+      <div class="item-body">
+        <h3>${u.navn}</h3>
+        <p class="item-desc">${u.beskrivelse}</p>
+        ${u.tilbehor ? `<div class="item-meta">Følger med: <strong>${u.tilbehor}</strong></div>` : ""}
+        ${u.merknad ? `<div class="item-warn">${u.merknad}</div>` : ""}
+        <div class="prices">
+          ${prisHtml}
+          <button class="button add" type="button"></button>
+        </div>
+      </div>`;
+
+    el.querySelector(".add").addEventListener("click", () => veksle(u));
+    grid.appendChild(el);
+  });
+
+
+  /* Bildekreditering for bilder fra Wikimedia Commons */
+
+  const kreditter = UTSTYR.filter(u => u.bilde && u.kreditt);
+  document.getElementById("credits").innerHTML = kreditter.length
+    ? "Illustrasjonsbilder: " + kreditter.map(u =>
+        `${u.navn.split(" ").slice(0, 3).join(" ")}: ${u.kreditt.fotograf}, <a href="${u.kreditt.side}" target="_blank" rel="noopener">${u.kreditt.lisens}</a>`
+      ).join(" · ") + ". Bildene viser lignende utstyr og kan avvike fra modellen som leies ut."
+    : "";
+
+
+  /* Forespørsel */
+
+  const dialog = document.getElementById("requestDialog");
+  const form = document.getElementById("requestForm");
+  const reqButton = document.getElementById("requestButton");
+  const status = document.getElementById("requestStatus");
+  const submit = document.getElementById("requestSubmit");
+  const toast = document.getElementById("toast");
+
+  function visToast(tekst) {
+    toast.textContent = tekst;
+    toast.classList.add("show");
+    clearTimeout(visToast.t);
+    visToast.t = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  function veksle(u) {
+    if (valgt.has(u.id)) {
+      valgt.delete(u.id);
+    } else {
+      valgt.add(u.id);
+      visToast(`${u.navn} er lagt til i forespørselen`);
+    }
+    lagre();
+    oppdater();
+  }
+
+  function prisTekst(u) {
+    return u.pris ? `${kr(u.pris.dogn)}/døgn · ${kr(u.pris.helg)}/helg · ${kr(u.pris.uke)}/uke` : "Pris etter avtale";
+  }
+
+  function oppdater() {
+
+    const liste = UTSTYR.filter(u => valgt.has(u.id));
+
+    document.querySelectorAll(".item").forEach(el => {
+      const b = el.querySelector(".add");
+      const på = valgt.has(el.dataset.id);
+      b.textContent = på ? "✓ Lagt til – fjern" : "Legg til i forespørsel";
+      b.classList.toggle("added", på);
+    });
+
+    reqButton.hidden = liste.length === 0;
+    document.getElementById("requestButtonText").textContent =
+      `Forespørsel (${liste.length}) – send`;
+
+    document.getElementById("reqLines").innerHTML = liste.map(u => `
+      <li class="req-line">
+        <div>
+          <strong>${u.navn}</strong>
+          <span>${prisTekst(u)}</span>
+        </div>
+        <button class="remove" type="button" data-id="${u.id}" aria-label="Fjern ${u.navn}">×</button>
+      </li>`).join("");
+
+    document.getElementById("reqEmpty").hidden = liste.length > 0;
+    document.getElementById("requestFields").hidden = liste.length === 0;
+
+    document.getElementById("fItems").value =
+      liste.map(u => `${u.navn} (${prisTekst(u)})`).join("\n");
+    document.getElementById("fSubject").value =
+      `Leieforespørsel: ${liste.map(u => u.navn.split(" ").slice(0, 3).join(" ")).join(", ")}`;
+  }
+
+  document.getElementById("reqLines").addEventListener("click", e => {
+    const b = e.target.closest(".remove");
+    if (b) {
+      valgt.delete(b.dataset.id);
+      lagre();
+      oppdater();
+    }
+  });
+
+  // Levering krever adresse
+  const addressFields = document.getElementById("addressFields");
+  document.getElementById("deliveryOptions").addEventListener("change", () => {
+    const lever = document.querySelector("#deliveryOptions input:checked").hasAttribute("data-address");
+    addressFields.hidden = !lever;
+    document.getElementById("rAddress").required = lever;
+  });
+
+  // Datoer: ikke bakover i tid, og til-dato etter fra-dato
+  const rFrom = document.getElementById("rFrom");
+  const rTo = document.getElementById("rTo");
+  const iDag = new Date().toISOString().slice(0, 10);
+  rFrom.min = iDag;
+  rTo.min = iDag;
+  rFrom.addEventListener("change", () => {
+    rTo.min = rFrom.value || iDag;
+    if (rTo.value && rTo.value < rFrom.value) rTo.value = rFrom.value;
+  });
+
+  reqButton.addEventListener("click", () => {
+    status.className = "form-status";
+    status.textContent = "";
+    submit.disabled = false;
+    oppdater();
+    dialog.showModal();
+  });
+
+  dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  dialog.querySelector("[data-close-link]").addEventListener("click", () => dialog.close());
+
+  form.addEventListener("submit", async e => {
+
+    e.preventDefault();
+    if (!valgt.size) return;
+
+    submit.disabled = true;
+    submit.textContent = "Sender …";
+
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
+
+      if (!res.ok) throw new Error();
+
+      valgt.clear();
+      lagre();
+      form.reset();
+      addressFields.hidden = true;
+      oppdater();
+      document.getElementById("reqEmpty").hidden = true;
+
+      status.className = "form-status success";
+      status.textContent =
+        "Takk! Forespørselen er sendt. Du hører fra meg snart med bekreftelse og pris.";
+
+    } catch {
+      status.className = "form-status error";
+      status.textContent =
+        "Forespørselen kunne ikke sendes. Prøv igjen, eller send e-post til post@almaproduksjon.no.";
+      submit.disabled = false;
+    }
+
+    submit.textContent = "Send forespørsel";
+  });
+
+  oppdater();
+
+</script>
 
 </body>
 

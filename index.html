@@ -11,6 +11,8 @@
     content="Alma Produksjon og Utleie i Rana tilbyr 3D-printing, lasergravering, laserkutting, UV-print, produktutvikling og teknisk tegning."
   >
 
+  <link rel="stylesheet" href="site.css">
+
   <style>
 
     :root {
@@ -55,72 +57,6 @@
 
     section {
       padding: 85px 0;
-    }
-
-
-    /* HEADER */
-
-    header {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-
-      position: sticky;
-      top: 0;
-      z-index: 100;
-
-      box-shadow: 0 2px 12px rgba(7, 45, 75, 0.05);
-    }
-
-    .header-inner {
-      min-height: 90px;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      gap: 30px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-    }
-
-    .logo img {
-      width: 300px;
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    nav a {
-      color: var(--alma-deep);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--alma-bright);
-    }
-
-    .nav-contact {
-      background: var(--alma-blue);
-      color: var(--white) !important;
-
-      padding: 10px 18px;
-      border-radius: 5px;
-    }
-
-    .nav-contact:hover {
-      background: var(--alma-deep);
     }
 
 
@@ -773,89 +709,6 @@
     }
 
 
-    /* FOOTER */
-
-    footer {
-      background: #041f34;
-      color: #afc6d6;
-
-      padding: 32px 0;
-    }
-
-    .footer-inner {
-      display: flex;
-
-      justify-content: space-between;
-      align-items: center;
-
-      gap: 20px;
-    }
-
-    footer strong {
-      color: var(--white);
-    }
-
-/* MOBILMENY */
-
-    .menu-toggle {
-      display: none;
-
-      background: var(--alma-blue);
-      color: var(--white);
-
-      border: none;
-      border-radius: 5px;
-
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-
-      font-size: 24px;
-      line-height: 1;
-
-      cursor: pointer;
-    }
-
-
-    /* PC-MENY (meny i boks med skygge) */
-
-    @media (min-width: 901px) {
-
-      nav {
-        align-items: stretch;
-
-        padding: 12px;
-
-        border: 1px solid var(--border);
-        border-top: none;
-
-        box-shadow: 0 10px 25px rgba(7,45,75,0.12);
-      }
-
-      nav a {
-        display: block;
-
-        padding: 13px 15px;
-
-        border-bottom: 1px solid var(--border);
-      }
-
-      nav a:last-child {
-        border-bottom: none;
-      }
-
-      .nav-contact {
-        margin-top: 8px;
-        text-align: center;
-      }
-
-      .logo img {
-        width: 240px;
-      }
-
-    }
-
-
     /* NETTBRETT OG MOBIL */
 
     @media (max-width: 900px) {
@@ -877,64 +730,6 @@
         gap: 35px;
       }
 
-      .header-inner {
-        position: relative;
-        min-height: 80px;
-        gap: 15px;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      nav {
-        display: none;
-
-        position: absolute;
-
-        top: 100%;
-        left: -4.35%;
-        right: -4.35%;
-
-        background: var(--white);
-
-        flex-direction: column;
-        align-items: stretch;
-
-        gap: 0;
-
-        padding: 12px 4.35%;
-
-        border-top: 1px solid var(--border);
-
-        box-shadow: 0 10px 25px rgba(7,45,75,0.12);
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      nav a {
-        display: block;
-
-        padding: 13px 15px;
-
-        border-bottom: 1px solid var(--border);
-      }
-
-      nav a:last-child {
-        border-bottom: none;
-      }
-
-      .nav-contact {
-        margin-top: 8px;
-        text-align: center;
-      }
-
-      .logo img {
-        width: 200px;
-      }
-
       .service {
         min-height: 0;
       }
@@ -946,14 +741,6 @@
 
       section {
         padding: 55px 0;
-      }
-
-      .header-inner {
-        min-height: 70px;
-      }
-
-      .logo img {
-        width: 110px;
       }
 
       .hero {
@@ -1041,15 +828,6 @@
         width: 100%;
       }
 
-      .footer-inner {
-        display: block;
-        text-align: center;
-      }
-
-      .footer-inner > div + div {
-        margin-top: 6px;
-      }
-
     }
 
   </style>
@@ -1059,60 +837,24 @@
 <body>
 
 
-<header>
+<header class="site-header">
 
   <div class="container header-inner">
 
     <a class="logo" href="#top">
-
-      <img
-        src="alma-logo.png"
-        alt="Alma Produksjon og Utleie"
-      >
-
+      <img src="alma-logo-meny.png" alt="Alma Produksjon og Utleie" width="923" height="240">
     </a>
 
+    <nav class="site-nav" id="mainNav" aria-label="Hovedmeny">
+      <a href="#tjenester">Tjenester</a>
+      <a href="produkter.html">Produkter</a>
+      <a href="utleie.html">Utleie</a>
+      <a href="#slik-fungerer-det">Slik fungerer det</a>
+      <a href="#om">Om Alma</a>
+      <a class="nav-contact" href="#kontakt">Kontakt</a>
+    </nav>
 
-<nav id="mainNav">
-
-  <a href="#tjenester">
-    Tjenester
-  </a>
-
-  <a href="produkter.html">
-    Produkter
-  </a>
-
-  <a href="utleie.html">
-    Utleie
-  </a>
-
-  <a href="#slik-fungerer-det">
-    Slik fungerer det
-  </a>
-
-  <a href="#om">
-    Om Alma
-  </a>
-
-  <a
-    href="#kontakt"
-    class="nav-contact"
-  >
-    Kontakt
-  </a>
-
-</nav>
-
-<button
-  class="menu-toggle"
-  id="menuToggle"
-  type="button"
-  aria-label="Åpne meny"
-  aria-expanded="false"
->
-  ☰
-</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="mainNav">☰</button>
 
   </div>
 
@@ -1891,6 +1633,13 @@
           </div>
 
 
+          <p class="form-legal">
+            Opplysningene brukes bare til å svare på forespørselen.
+            Les om <a href="personvern.html">personvern</a> og
+            <a href="salgsbetingelser.html#oppdrag">hvem som eier skisser og tegninger</a>.
+          </p>
+
+
           <button
             class="button"
             id="submitButton"
@@ -1921,75 +1670,33 @@
 </main>
 
 
-<footer>
+<footer class="site-footer">
 
   <div class="container footer-inner">
 
     <div>
-
-      <strong>
-        Alma Produksjon og Utleie V/ Nystad
-      </strong>
-
+      <strong>Alma Produksjon og Utleie V/ Nystad</strong><br>
+      Rana, Nordland · Org.nr. 935 761 786 MVA<br>
+      <a href="mailto:post@almaproduksjon.no">post@almaproduksjon.no</a><br>
+      © 2026 Alma Produksjon og Utleie. Bilder, tekst og design kan ikke brukes uten avtale.
     </div>
 
-    <div>
-      Rana, Nordland · Org.nr. 935 761 786 MVA
+    <div class="footer-links">
+      <a href="salgsbetingelser.html">Salgsbetingelser</a>
+      <a href="utleie.html#betingelser">Leiebetingelser</a>
+      <a href="personvern.html">Personvern</a>
     </div>
 
   </div>
 
 </footer>
 
+<script src="site.js"></script>
+
 
 <script>
 
   
-  /* =========================================================
-     MOBILMENY
-     ========================================================= */
-
-  const menuToggle =
-    document.getElementById("menuToggle");
-
-  const mainNav =
-    document.getElementById("mainNav");
-
-
-  menuToggle.addEventListener("click", function () {
-
-    const menuIsOpen =
-      mainNav.classList.toggle("open");
-
-    menuToggle.setAttribute(
-      "aria-expanded",
-      menuIsOpen
-    );
-
-    menuToggle.textContent =
-      menuIsOpen ? "✕" : "☰";
-
-  });
-
-
-  mainNav.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", function () {
-
-      mainNav.classList.remove("open");
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        "false"
-      );
-
-      menuToggle.textContent =
-        "☰";
-
-    });
-
-  });
-
   /* =========================================================
      TJENESTEVELGER
      ========================================================= */
