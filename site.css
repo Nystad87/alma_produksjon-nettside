@@ -158,6 +158,50 @@ html { scroll-padding-top: 96px; }
 }
 
 
+
+/* «Kommer snart»-sider */
+
+.coming {
+  min-height: calc(100vh - 250px);
+  display: flex;
+  align-items: center;
+  padding: 70px 0;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,0.12), transparent 30%),
+    linear-gradient(135deg, #072d4b 0%, #075493 55%, #0869ae 100%);
+}
+
+.coming-label {
+  color: #d7ecfb;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.coming h1 {
+  font-size: clamp(38px, 6vw, 56px);
+  line-height: 1.1;
+  margin: 12px 0 18px;
+}
+
+.coming p {
+  max-width: 600px;
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+.coming-button {
+  display: inline-block;
+  background: #fff;
+  color: #075493;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 14px 24px;
+  border-radius: 5px;
+}
+
 @media (max-width: 960px) {
 
   html { scroll-padding-top: 80px; }
